@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91轻量版app_轻量下载安装_便捷工具应用</title>
+<meta name="description" content="91轻量版app官方页面，介绍轻量下载安装、省内存省流量、快捷启动与常用工具功能，适配多端屏幕，提供下载指引与常见问题解答。">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0b3d91;
+  --brand-soft:#e8f1ff;
+  --accent:#ff7a45;
+  --ink:#1b2330;
+  --ink-soft:#4a5568;
+  --line:#e2e8f0;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(27,35,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+  color:var(--brand-dark);white-space:nowrap;
+}
+.logo span{color:var(--brand)}
+.nav{display:flex;gap:.2rem;margin-left:auto}
+.nav a{
+  color:var(--ink-soft);font-size:.94rem;padding:.45rem .7rem;border-radius:10px;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .7rem;font-size:1rem;cursor:pointer;
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 1.1rem 1rem;gap:.15rem;margin-left:0;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .5rem;border-bottom:1px solid #f0f3f9}
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(135deg,#0b3d91 0%,#1f6feb 55%,#3d8bfd 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:340px;height:340px;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);border-radius:50%;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;padding:3.4rem 1.1rem 3.8rem;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;
+}
+.hero h1{font-size:2.2rem;line-height:1.3;margin:0 0 .9rem;font-weight:800}
+.hero p{color:#dbe9ff;margin:0 0 1.4rem;font-size:1.02rem}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:.8rem;padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.75rem 1.3rem;font-weight:600;font-size:.96rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,122,69,.4);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.26);text-decoration:none}
+.phone-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  border-radius:22px;padding:1rem;box-shadow:0 20px 40px rgba(3,20,50,.25);
+}
+.phone-card img{border-radius:14px}
+
+/* Sections */
+.section{max-width:1180px;margin:0 auto;padding:3rem 1.1rem}
+.section-head{margin-bottom:1.6rem}
+.section-head h2{font-size:1.55rem;margin:0 0 .4rem;color:var(--brand-dark)}
+.section-head p{margin:0;color:var(--ink-soft)}
+
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(27,35,48,.12);border-color:#c9dcfb}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.icon{
+  width:44px;height:44px;border-radius:12px;background:var(--brand-soft);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.6rem;
+}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem .95rem;font-size:.88rem;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.tag{display:inline-block;font-size:.78rem;color:var(--brand-dark);background:var(--brand-soft);border-radius:6px;padding:.1rem .5rem;margin-bottom:.5rem}
+.hidden{display:none!important}
+
+/* Feature highlight */
+.highlight{
+  background:#fff;border-radius:20px;border:1px solid var(--line);
+  padding:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.highlight h3{margin-top:0;color:var(--brand-dark)}
+.highlight ul{margin:0;padding-left:1.1rem;color:var(--ink-soft)}
+.highlight li{margin-bottom:.45rem}
+
+/* Steps */
+.steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.2rem;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.9rem;
+}
+.step h3{margin:.5rem 0 .4rem;font-size:1.02rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f7faff}
+.faq-q .arrow{transition:transform .2s;color:var(--brand)}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* Interaction bar */
+.interact{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.interact button{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;
+  cursor:pointer;font-size:.9rem;color:var(--ink-soft);transition:all .18s;
+}
+.interact button:hover{border-color:var(--brand);color:var(--brand)}
+.interact button.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+
+/* Footer */
+.site-footer{background:#0d1b33;color:#b9c6de;margin-top:2rem}
+.footer-inner{max-width:1180px;margin:0 auto;padding:2.4rem 1.1rem 1.4rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem}
+.site-footer p{margin:0 0 .5rem;font-size:.9rem;color:#a7b6d3}
+.site-footer a{color:#d5e2f8;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:1rem 1.1rem;text-align:center;font-size:.83rem;color:#8fa1c0}
+.footer-links{display:flex;flex-direction:column;gap:.45rem}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#0d1b33;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,235,.4);opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+@media (max-width:1024px){
+  .hero h1{font-size:1.9rem}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .hero-inner{grid-template-columns:1fr;padding:2.4rem 1.1rem 2.8rem}
+  .grid-3,.grid-2,.grid-4,.steps{grid-template-columns:1fr}
+  .highlight{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .section{padding:2.2rem 1.1rem}
+  .hero h1{font-size:1.7rem}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"91轻量版app",
+  "operatingSystem":"Android,iOS",
+  "applicationCategory":"UtilitiesApplication",
+  "description":"91轻量版app是一款轻量下载安装、省内存省流量的便捷工具应用，提供快捷启动、常用功能聚合与清晰的操作界面。",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
+  "url":"https://example.com/91light"
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">91<span>轻量版</span>app</div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#feature">核心功能</a>
+      <a href="#scene">使用场景</a>
+      <a href="#guide">下载安装</a>
+      <a href="#faq">常见问题</a>
+      <a href="#footer">关于我们</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">轻量 · 稳定 · 易上手</span>
+        <h1>91轻量版app：把轻量化体验装进手机</h1>
+        <p>91轻量版app面向日常工具使用需求，安装包小巧、运行占用低，保留常用功能，减少冗余内容。打开即用，切换流畅，适合追求简洁访问体验的用户。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#guide">查看安装指引</a>
+          <a class="btn btn-ghost" href="#feature">了解核心功能</a>
+        </div>
+      </div>
+      <div class="phone-card">
+        <img src="https://picsum.photos/seed/lightapp91/560/420" alt="91轻量版app界面预览，展示轻量工具应用的主屏幕与快捷入口" loading="lazy" width="560" height="420">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="feature">
+    <div class="section-head">
+      <h2>核心功能：轻量设计背后的实用主义</h2>
+      <p>91轻量版app围绕“轻、快、稳”三个关键词打磨体验，把常用能力集中到清晰的操作路径中。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="icon">⚡</div>
+        <h3>快捷启动</h3>
+        <p>91轻量版app启动响应更快，常用入口集中在首屏，减少层级跳转，日常操作一步直达。</p>
+      </article>
+      <article class="card">
+        <div class="icon">💾</div>
+        <h3>省内存省流量</h3>
+        <p>轻量版精简了非必要模块，安装体积更小，后台占用更低，弱网环境下也能保持基本可用。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🧩</div>
+        <h3>常用工具聚合</h3>
+        <p>把高频工具汇聚在同一界面，配合清晰分组与标签，让91轻量版app的使用流程更有条理。</p>
+      </article>
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>多端适配</h3>
+        <p>界面按屏幕宽度自适应，小屏手机与大屏平板均能获得舒适的字号与点击区域。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🔒</div>
+        <h3>权限透明</h3>
+        <p>应用明确列出所需权限与用途说明，让用户在使用91轻量版app时对数据边界心中有数。</p>
+      </article>
+      <article class="card">
+        <div class="icon">🔁</div>
+        <h3>稳定更新</h3>
+        <p>轻量版保持周期性的小体积更新，优先修复兼容性问题，不额外增加安装负担。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="highlight">
+      <div>
+        <img src="https://picsum.photos/seed/lightweight-tools/620/440" alt="91轻量版app工具面板截图，展示分组标签与快捷功能入口" loading="lazy" width="620" height="440">
+      </div>
+      <div>
+        <h3>为什么选择91轻量版app</h3>
+        <p>手机存储空间有限、后台资源紧张时，轻量化版本往往更合适。91轻量版app通过控制资源占用、精简界面元素，让工具类使用回归到效率本身。</p>
+        <ul>
+          <li>安装体积小，下载与升级耗时更短</li>
+          <li>首屏信息密度适中，查找功能更直接</li>
+          <li>常用操作路径清楚，新用户也能快速上手</li>
+          <li>交互反馈及时，点击、切换、返回都有明确状态</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scene">
+    <div class="section-head">
+      <h2>使用场景：轻量版本适合这些时刻</h2>
+      <p>根据不同的设备条件与使用习惯，选择合适的工具组合方式，体验会更顺畅。</p>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="chip active" data-filter="all">全部场景</button>
+      <button class="chip" data-filter="travel">通勤出行</button>
+      <button class="chip" data-filter="work">移动办公</button>
+      <button class="chip" data-filter="study">学习查阅</button>
+      <button class="chip" data-filter="life">生活日常</button>
+    </div>
+    <div class="grid grid-2" id="sceneGrid">
+      <article class="card scene-card" data-cat="travel">
+        <span class="tag">通勤出行</span>
+        <h3>地铁里的碎片时间</h3>
+        <p>信号忽强忽弱时，91轻量版app的小体积与低占用更有优势，打开工具面板不必等待漫长加载，临时查资料、做记录都能从容完成。</p>
+      </article>
+      <article class="card scene-card" data-cat="work">
+        <span class="tag">移动办公</span>
+        <h3>外出时的临时处理</h3>
+        <p>在客户现场或会议间隙需要快速调用工具，轻量版把高频入口放在首屏，减少摸索成本，让现场处理更有把握。</p>
+      </article>
+      <article class="card scene-card" data-cat="study">
+        <span class="tag">学习查阅</span>
+        <h3>备考资料的便捷整理</h3>
+        <p>学生群体常用手机整理笔记与资料，91轻量版app的标签分组可以按科目归类，查找时不必在冗长列表中反复翻找。</p>
+      </article>
+      <article class="card scene-card" data-cat="life">
+        <span class="tag">生活日常</span>
+        <h3>轻度使用不占空间</h3>
+        <p>备用机或老机型存储紧张时，轻量版本是更省心的选择，既满足日常工具需求，又不会明显拖慢设备运行。</p>
+      </article>
+    </div>
+    <div class="interact">
+      <button id="likeBtn" class="like-btn">👍 点赞 <span id="likeCount">128</span></button>
+      <button id="favBtn">☆ 收藏</button>
+      <button id="copyBtn">🔗 复制链接</button>
+      <button id="shareBtn">📤 分享提示</button>
+    </div>
+  </section>
+
+  <section class="section" id="guide">
+    <div class="section-head">
+      <h2>下载安装：三步完成轻量部署</h2>
+      <p>安装前请确认设备系统版本与存储空间，按步骤操作即可完成91轻量版app的部署。</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>获取安装包</h3>
+        <p>通过官方渠道获取91轻量版app安装包，核对文件名与版本号，避免使用来源不明的第三方文件。</p>
+      </article>
+      <article class="step">
+        <h3>系统权限确认</h3>
+        <p>按系统提示允许安装未知来源应用或完成商店验证，安装界面会清晰显示所需权限与用途。</p>
+      </article>
+      <article class="step">
+        <h3>首次启动设置</h3>
+        <p>首次打开后进行基础设置，可按需开启快捷入口与通知提醒，随后即可正常使用各项轻量功能。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <h2>常见问题</h2>
+      <p>关于91轻量版app的安装、占用与兼容性，这里整理了用户最常问的几个问题。</p>
+    </div>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button">91轻量版app和完整版有什么区别？ <span class="arrow">▾</span></button>
+        <div class="faq-a">轻量版精简了非核心模块，安装包更小、资源占用更低，保留高频功能与主要操作路径，适合存储紧张或追求简洁体验的设备。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">安装后占用空间大概多少？ <span class="arrow">▾</span></button>
+        <div class="faq-a">轻量版安装包通常明显小于同类的完整版本，运行过程中产生的缓存也较有限，日常使用对存储空间压力较小。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">旧款手机能否流畅运行？ <span class="arrow">▾</span></button>
+        <div class="faq-a">轻量版对硬件要求相对友好，中低端设备也能完成主要操作。若设备系统版本较旧，建议在安装前确认系统要求。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">如何更新到最新版本？ <span class="arrow">▾</span></button>
+        <div class="faq-a">应用内会提供更新提示，也可通过官方渠道重新获取安装包覆盖安装，更新过程一般耗时较短。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button">使用过程中遇到问题怎么办？ <span class="arrow">▾</span></button>
+        <div class="faq-a">可先检查网络状态与系统权限设置，若问题仍存在，通过页面底部的联系方式反馈，我们会协助排查。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="highlight">
+      <div>
+        <h3>轻量使用建议</h3>
+        <p>为了让91轻量版app保持良好状态，建议定期清理应用缓存，关闭不常用的后台自启项，并及时安装官方发布的稳定性更新。</p>
+        <p>若设备同时安装多个工具类应用，可优先保留高频使用的一两个，避免资源争抢导致体验下降。</p>
+      </div>
+      <div>
+        <img src="https://picsum.photos/seed/light-usage/620/400" alt="手机清理缓存与优化后台设置的示意图，用于说明91轻量版app使用建议" loading="lazy" width="620" height="400">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>91轻量版app</h4>
+      <p>91轻量版app专注轻量化工具体验，提供小巧安装包、低资源占用与清晰的界面结构，帮助用户更高效地完成日常操作。</p>
+      <p>本页内容用于品牌介绍与使用指引，具体功能以实际版本为准。</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <div class="footer-links">
+        <a href="#feature">核心功能</a>
+        <a href="#scene">使用场景</a>
+        <a href="#guide">下载安装</a>
+        <a href="#faq">常见问题</a>
+      </div>
+    </div>
+    <div>
+      <h4>联系与反馈</h4>
+      <p>邮箱：service@example.com</p>
+      <p>工作时间：周一至周五 9:00–18:00</p>
+      <p>版本信息：91轻量版app 2026 稳定版</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 91轻量版app 保留所有权利 · 本页面为品牌官方介绍页</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('nav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 场景筛选 */
+  var chips=document.querySelectorAll('#filterBar .chip');
+  var cards=document.querySelectorAll('#sceneGrid .scene-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      var f=chip.dataset.filter;
+      cards.forEach(function(card){
+        if(f==='all'||card.dataset.cat===f){card.classList.remove('hidden');}
+        else{card.classList.add('hidden');}
+      });
+    });
+  });
+
+  /* Toast 提示 */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    var n=parseInt(likeCount.textContent,10);
+    liked=!liked;
+    likeCount.textContent=liked?n+1:n-1;
+    likeBtn.classList.toggle('active',liked);
+    showToast(liked?'已点赞，感谢支持':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('active',faved);
+    favBtn.textContent=faved?'★ 已收藏':'☆ 收藏';
+    showToast(faved?'已加入收藏':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');},function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 分享提示 */
+  var shareBtn=document.getElementById('shareBtn');
+  shareBtn.addEventListener('click',function(){
+    showToast('可分享本页给好友，一起了解91轻量版app');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item .faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+      if(!isOpen){item.classList.add('open');}
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>360){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
